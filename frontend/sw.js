@@ -1,4 +1,4 @@
-const CACHE = 'masar57-v4';
+const CACHE = 'masar57-v5';
 const SHELL = [
   '/',
   '/app',
