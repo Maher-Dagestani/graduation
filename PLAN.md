@@ -6,10 +6,10 @@ SOURCES (original competition docs): extra-sources/ - KFUPM graduation technical
 
 development:
 	- the repo is this one: https://github.com/Maher-Dagestani/graduation
-	- stack: django, server rendered templates, the two json files are the storage, no database
 	- stations, dates, colleges, seats and gates are read from the json, never written in code
 	- after you finish your work create unit testings and run them, make sure eveything function properly or fix it
 	- after you finish, make sure you edit the testing files at: tests/ (run: `python -m pytest tests/`, and it runs on its own on every merge to main via .github/workflows/tests.yml)
+	- follow the 10 huristics of ui
 
 
 NON-TECHNICAL-use-cases:
@@ -22,8 +22,8 @@ NON-TECHNICAL-use-cases:
 		no terminal and no redeploy for any of the above
 
 	normal users:
-		normal user picks his profile by graduate_id, or by gender, college and degree. no password
-		the app opens on the station that matches today in riyadh, with a date control to move days
+		normal user can sign in using there college id, gmail, and new password, and can login later using gmail OR id and password
+		the app opens on the station that matches today in damam.
 		the user sees only his current station: steps, what to bring, next deadline
 		the user sees his name, college, progress out of 11, and the countdown to the ceremony
 		the user sees his zone, row and seat on the stadium plan, and the route to the stage
@@ -40,9 +40,28 @@ TECHNICAL-USE-CASES:
 	seats are pre assigned by the university: zone, row, number, the app never assigns or swaps one
 	guests use gates 1, 2 and 4 and have no journey
 	the app reads and writes data/ only, extra-sources/ stays untouched
+	‫‪Next.js‬‬ ‫أو‬ ‫‪،Django‬‬ ‫والتقنية‬ ‫اإللزامية‬ ‫للتصميم‬ ‫الثاليث‬ ‫األبعاد‪:‬‬ ‫‪Three.js
+	‬must be stateless
+	must use multi threading
+	use python for backend, and html,css, javascript for frontend, ‬ and u must use the ones above
+	the frontend should requist a fetch every 5 minutes, and not crash if there is no internet
+	if there is no internet, everything should still be saved in the cashe and works properly
+	same for login cridintial, they should be saved in long term cashe
+	the frontend should be sent once only, and the user only fetch the data every 5 minutes which should be MINIMAL SIZE IN BITS
+	expected workflow is 10k users, simentanuasly
+	host it under kfupm.aimaher.com, and make email at hello@kfupm.aimaher.com
+	send an email once user loggin with the gmail for the first time, and whenever new task is happeining
+	
 
 
 CLASS-DIAGRAMS:
+	ids: read the id json and pull in the ids
+	events: reads the other json
+	admin: the portal to edit the jsons in a gui
+	server: serves the data to the internet
+	gmail job: add the gmail api
+	frontend files
+	
 
 
 BRAND-DOC:

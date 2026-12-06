@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-12-06T00:00:00Z",
+  "brand": {
+    "primary": "#08483C",
+    "accent": "#BE8C15",
+    "background": "#FBF0DB",
+    "background2": "#F1E2C3",
+    "text": "#061219",
+    "text2": "#5B5A4E",
+    "dark": {
+      "primary": "#0F6151",
+      "accent": "#E2AE3E",
+      "background": "#0A1310",
+      "background2": "#1A3126",
+      "text": "#FCF4E4",
+      "text2": "#BCB29B"
+    }
+  },
+  "fonts": {
+    "arabic_titles": ["Reem Kufi", "Tajawal", "IBM Plex Sans Arabic"],
+    "arabic_body": ["Tajawal", "Reem Kufi", "IBM Plex Sans Arabic"],
+    "english_titles": ["Orbitron", "Space Grotesk"],
+    "english_body": ["Space Grotesk", "Orbitron"]
+  },
+  "categories": [
+    {
+      "id": "قبل الحفل",
+      "label": "قبل الحفل",
+      "color": "#08483C",
+      "accent": "#BE8C15",
+      "font_ar": "Reem Kufi",
+      "font_en": "Orbitron"
+    },
+    {
+      "id": "البروفة والوصول",
+      "label": "البروفة والوصول",
+      "color": "#0F6151",
+      "accent": "#E2AE3E",
+      "font_ar": "Reem Kufi",
+      "font_en": "Orbitron"
+    },
+    {
+      "id": "داخل الاستاد وبعده",
+      "label": "داخل الاستاد وبعده",
+      "color": "#0A1310",
+      "accent": "#E2AE3E",
+      "font_ar": "Reem Kufi",
+      "font_en": "Orbitron"
+    }
+  ]
+}

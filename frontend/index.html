@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار ٥٧ — رحلة الخريج إلى المنصة</title>
+<meta name="description" content="رحلة الخريج من الدفعة ٥٧ في جامعة الملك فهد للبترول والمعادن: محطاتك، مقعدك، مواعيدك، وطريقك إلى المنصة في مكان واحد.">
+<meta name="theme-color" content="#08483C">
+<meta property="og:title" content="مسار ٥٧ — رحلة الخريج إلى المنصة">
+<meta property="og:description" content="١١ محطة، مقعدك على خريطة الاستاد، وكل موعد تحتاج معرفته قبل حفل الدفعة ٥٧.">
+<meta property="og:image" content="/static/img/sources/stadium-night.png">
+<link rel="icon" href="/static/img/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="preload" href="/static/fonts/reem-kufi-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/tajawal-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<div class="page-grain" aria-hidden="true"></div>
+
+<!-- ============================ LANDING ============================ -->
+<section id="landing" class="landing" hidden>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="مسار ٥٧ — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="presentation">
+          <path d="M8 33V18a14 14 0 0 1 28 0v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15 33V19a7 7 0 0 1 14 0v14" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+          <circle cx="22" cy="7" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">مسار <b>٥٧</b></span>
+      </span>
+    </a>
+    <div class="head-actions">
+      <button class="icon-btn" id="themeBtnLanding" type="button" aria-label="تبديل الوضع الليلي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="landing-grid">
+    <div class="landing-copy">
+      <h1 class="landing-title">من أول خطوة<br>إلى <em>المنصة</em></h1>
+
+      <div class="auth-card" id="authCard">
+        <div class="auth-tabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
+          <button class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginPane" type="button">تسجيل الدخول</button>
+          <button class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerPane" type="button">حساب جديد</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <label class="field">
+            <span>البريد الإلكتروني أو الرقم الجامعي</span>
+            <input name="identifier" id="loginIdentifier" autocomplete="username" inputmode="email" placeholder="example@kfupm.edu.sa أو s2020…" required>
+          </label>
+          <label class="field">
+            <span>كلمة المرور</span>
+            <span class="field-wrap">
+              <input name="password" id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="8">
+              <button class="reveal" type="button" data-reveal="loginPassword" aria-label="إظهار كلمة المرور">إظهار</button>
+            </span>
+          </label>
+          <div class="auth-error" id="loginError" role="alert"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">
+            <span>ادخل إلى رحلتك</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="auth-foot">
+            <button type="button" class="link" id="demoBtn">جرّب العرض التجريبي</button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-form" hidden novalidate>
+          <label class="field">
+            <span>الرقم الجامعي</span>
+            <input name="student_id" id="regStudent" autocomplete="off" inputmode="text" placeholder="s2020…" required>
+            <small>من بيانات الدفعة التجريبية. جرّب رقمًا مثل <button type="button" class="inline-fill" id="fillDemoId">s201952904</button>.</small>
+          </label>
+          <label class="field">
+            <span>البريد الإلكتروني (Gmail)</span>
+            <input name="email" id="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="example@gmail.com" required>
+          </label>
+          <label class="field">
+            <span>كلمة مرور جديدة</span>
+            <input name="password" id="regPassword" type="password" autocomplete="new-password" placeholder="٨ أحرف على الأقل" required minlength="8">
+          </label>
+          <div class="auth-error" id="registerError" role="alert"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="registerSubmit">
+            <span>أنشئ حسابي</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="landing-visual">
+      <div class="stage-card">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div id="heroStage" class="stage-3d" aria-label="مجسم ثلاثي الأبعاد لاستاد الجامعة"></div>
+        <div class="stage-overlay bottom">
+          <div class="stage-meta">
+            <span class="stage-meta-label">الاستاد الرياضي · ١٥ أبريل</span>
+            <span class="stage-meta-value">٨:٠٠ مساءً</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>جامعة الملك فهد · الدفعة ٥٧</p>
+  </footer>
+</section>
+
+<!-- ============================ APP ============================ -->
+<div id="shell" class="shell" hidden>
+  <header class="app-head">
+    <a class="brand brand-app" href="#/journey" aria-label="مسار ٥٧">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="presentation">
+          <path d="M8 33V18a14 14 0 0 1 28 0v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15 33V19a7 7 0 0 1 14 0v14" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+          <circle cx="22" cy="7" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">مسار <b>٥٧</b></span>
+      </span>
+    </a>
+
+    <nav class="app-nav" aria-label="أقسام الرحلة">
+      <a href="#/journey" data-nav="journey">رحلتي</a>
+      <a href="#/stadium" data-nav="stadium">مقعدي</a>
+      <a href="#/march" data-nav="march">المسيرة</a>
+    </nav>
+
+    <div class="app-actions">
+      <div class="progress-pill" id="progressPill" title="تقدمك في المحطات">
+        <span class="progress-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/><circle id="progressArc" cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" transform="rotate(-90 18 18)"/></svg></span>
+        <span><b id="progressText">١ / ١١</b><small>محطتك</small></span>
+      </div>
+      <button class="icon-btn app-theme" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+      <button class="profile-chip" id="profileChip" type="button" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar" id="avatar">ر</span>
+        <span class="profile-chip-copy"><b id="topName">—</b></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="profile-menu" id="profileMenu" hidden>
+        <button id="logoutBtn" type="button">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="offline-bar" id="offlineBar" hidden role="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a15 15 0 0 1 18 0M6.5 12a10 10 0 0 1 11 0M10 15.5a5 5 0 0 1 4 0M12 19h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>لا يوجد اتصال — نعرض لك آخر نسخة محفوظة. كل شيء يعمل.</span>
+  </div>
+
+  <main class="app-main" id="appMain">
+    <div class="view-loading" id="viewLoading" hidden><span class="spinner"></span><p>نجهّز رحلتك…</p></div>
+    <div id="view"></div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="التنقل">
+    <a href="#/journey" data-mobile="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9.5L12 4l8 5.5V19a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>رحلتي</span></a>
+    <a href="#/stadium" data-mobile="stadium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>مقعدي</span></a>
+    <a href="#/march" data-mobile="march"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9m0 0 7-3 7 3M5 9v11m14-8h-4m4 4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>المسيرة</span></a>
+  </nav>
+</div>
+
+<dialog id="modal" class="modal">
+  <div class="modal-head">
+    <div><p class="modal-eyebrow" id="modalEyebrow"></p><h2 id="modalTitle"></h2></div>
+    <button class="icon-btn" id="modalClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="boot" id="boot"><div class="boot-mark">٥٧</div><p>مسار الخريج</p></div>
+<noscript><div class="noscript">هذه الرحلة تحتاج JavaScript. فعّله ثم أعد فتح الصفحة.</div></noscript>
+<script src="/static/js/app.js" type="module"></script>
+</body>
+</html>
