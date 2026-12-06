@@ -9,6 +9,7 @@ development:
 	- stations, dates, colleges, seats and gates are read from the json, never written in code
 	- after you finish your work create unit testings and run them, make sure eveything function properly or fix it
 	- after you finish, make sure you edit the testing files at: tests/ (run: `python -m pytest tests/`, and it runs on its own on every merge to main via .github/workflows/tests.yml)
+	- follow the 10 huristics of ui
 
 
 NON-TECHNICAL-use-cases:
@@ -48,6 +49,8 @@ TECHNICAL-USE-CASES:
 	same for login cridintial, they should be saved in long term cashe
 	the frontend should be sent once only, and the user only fetch the data every 5 minutes which should be MINIMAL SIZE IN BITS
 	expected workflow is 10k users, simentanuasly
+	host it under kfupm.aimaher.com, and make email at hello@kfupm.aimaher.com
+	send an email once user loggin with the gmail for the first time, and whenever new task is happeining
 	
 
 
@@ -56,7 +59,8 @@ CLASS-DIAGRAMS:
 	events: reads the other json
 	admin: the portal to edit the jsons in a gui
 	server: serves the data to the internet
-	
+	gmail job: add the gmail api
+	frontend files
 	
 
 
