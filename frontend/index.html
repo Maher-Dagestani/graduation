@@ -77,7 +77,6 @@
           <label class="field">
             <span>الرقم الجامعي</span>
             <input name="student_id" id="regStudent" autocomplete="off" inputmode="text" placeholder="s2020…" required>
-            <small>من بيانات الدفعة التجريبية. جرّب رقمًا مثل <button type="button" class="inline-fill" id="fillDemoId">s201952904</button>.</small>
           </label>
           <label class="field">
             <span>البريد الإلكتروني (Gmail)</span>
@@ -110,9 +109,6 @@
     </div>
   </main>
 
-  <footer class="site-foot">
-    <p>جامعة الملك فهد · الدفعة ٥٧</p>
-  </footer>
 </section>
 
 <!-- ============================ APP ============================ -->
@@ -140,19 +136,14 @@
     <div class="app-actions">
       <div class="progress-pill" id="progressPill" title="تقدمك في المحطات">
         <span class="progress-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/><circle id="progressArc" cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" transform="rotate(-90 18 18)"/></svg></span>
-        <span><b id="progressText">١ / ١١</b><small>محطتك</small></span>
+        <span><b id="progressText">١ / ١١</b></span>
       </div>
       <button class="icon-btn app-theme" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
       </button>
-      <button class="profile-chip" id="profileChip" type="button" aria-haspopup="menu" aria-expanded="false">
-        <span class="avatar" id="avatar">ر</span>
-        <span class="profile-chip-copy"><b id="topName">—</b></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <button class="icon-btn" id="logoutTop" type="button" aria-label="تسجيل الخروج">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="profile-menu" id="profileMenu" hidden>
-        <button id="logoutBtn" type="button">تسجيل الخروج</button>
-      </div>
     </div>
   </header>
 

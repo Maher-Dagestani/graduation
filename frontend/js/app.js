@@ -339,8 +339,6 @@ function setLoading(button, loading) {
 function renderShell(journey) {
   if (!journey) return;
   const p = journey.profile;
-  $('#topName').textContent = p.name.split(' ').slice(0, 2).join(' ');
-  $('#avatar').textContent = p.name.trim().charAt(0);
   const percent = journey.progress?.percent || Math.round((journey.progress.order / journey.progress.total) * 100);
   $('#progressText').textContent = `${arDigits(journey.progress.order)} / ${arDigits(journey.progress.total)}`;
   const arc = $('#progressArc');
@@ -366,7 +364,7 @@ async function route() {
   const view = $('#view');
   if (name === 'stadium') {
     renderStadium(view);
-    mountScene('seat');
+    mountScene('stage');
   } else if (name === 'march') {
     renderMarch(view);
     mountScene('march');
@@ -479,7 +477,7 @@ async function renderJourney(root) {
   <div class="view-wrap minimal-view">
     <div class="view-head minimal-head">
       <div>
-        <p class="view-eyebrow">${esc(p.college)} · ${esc(arDigits(journey.ceremony.label_date))}</p>
+        <p class="view-eyebrow">${esc(p.college)} · ${days ? `${arDigits(days)} يومًا` : 'اليوم'}</p>
         <h1>${greeting()}، ${esc(p.name.split(' ')[0])}.</h1>
       </div>
     </div>
@@ -489,10 +487,9 @@ async function renderJourney(root) {
         <span class="phase-pill"><i></i> ${esc(station.phase)}</span>
       </div>
       <h2 class="station-title">${esc(station.title)}</h2>
-      <ol class="steps" data-steps>
-        ${station.steps.map((step, i) => `<li class="step ${i === 0 ? 'is-on' : ''}"><span class="step-index">${arDigits(i + 1)}</span><p>${esc(step)}</p></li>`).join('')}
+      <ol class="steps">
+        ${station.steps.map((step, i) => `<li class="step"><span class="step-index">${arDigits(i + 1)}</span><p>${esc(step)}</p></li>`).join('')}
       </ol>
-      ${station.steps.length > 1 ? `<div class="step-nav"><button type="button" data-step-prev aria-label="الخطوة السابقة" disabled>→</button><span data-step-count>${arDigits(1)} / ${arDigits(station.steps.length)}</span><button type="button" data-step-next aria-label="الخطوة التالية">←</button></div>` : ''}
       ${station.bring?.length ? `<p class="need-line"><span>اصطحب</span>${station.bring.map(item => `<i>${esc(item)}</i>`).join('')}</p>` : ''}
       ${blockRows ? `<div class="block-line">${blockRows}</div>` : ''}
       ${station.deadline ? `<div class="deadline-card ${station.deadline.passed ? 'is-passed' : ''}">
@@ -504,29 +501,10 @@ async function renderJourney(root) {
     <div class="day-strip">
       <div><small>مقعدك</small><b>${esc(p.seat.zone)} · ${arDigits(p.seat.row)}-${arDigits(p.seat.number)}</b></div>
       <div><small>البوابة</small><b>${esc(p.gate)}</b></div>
-      <div><small>للحفل</small><b>${arDigits(days)} يوم</b></div>
+      <div><small>المخرج</small><b>${esc(p.exit)}</b></div>
     </div>
-    <p class="muted-line">${esc(p.exit)} · ${esc(arDigits(journey.ceremony.time))}</p>
   </div>`;
   updateCountdowns();
-  bindSteps(root);
-}
-
-function bindSteps(root) {
-  const steps = $$('[data-steps] .step', root);
-  if (steps.length < 2) return;
-  let index = 0;
-  const prev = $('[data-step-prev]', root);
-  const next = $('[data-step-next]', root);
-  const count = $('[data-step-count]', root);
-  const update = () => {
-    steps.forEach((step, i) => step.classList.toggle('is-on', i === index));
-    if (prev) prev.disabled = index === 0;
-    if (next) next.disabled = index === steps.length - 1;
-    if (count) count.textContent = `${arDigits(index + 1)} / ${arDigits(steps.length)}`;
-  };
-  prev?.addEventListener('click', () => { if (index > 0) { index--; update(); } });
-  next?.addEventListener('click', () => { if (index < steps.length - 1) { index++; update(); } });
 }
 
 function greeting() {
@@ -594,38 +572,27 @@ function renderStadium(root) {
   root.innerHTML = `
   <div class="view-wrap minimal-view wide">
     <div class="view-head minimal-head">
-      <div><p class="view-eyebrow">الجلوس</p><h1>مقعدك</h1></div>
-      <button class="icon-btn" type="button" data-source-open="seating">المخطط</button>
+      <h1>مقعدك</h1>
     </div>
     <div class="map-card minimal-map">
       <div id="mapStage" class="stage-3d" aria-label="موقع مقعدك وطريقك إلى المنصة"></div>
       <div class="map-toolbar">
-        <div class="segmented" role="group" aria-label="طريقة العرض">
-          <button type="button" class="is-active" data-map-mode="seat">مقعدي</button>
-          <button type="button" data-map-mode="stage">المنصة</button>
-          <button type="button" data-map-mode="march">المسيرة</button>
+        <div class="map-tools">
+          <button class="icon-btn" type="button" data-source-open="seating" aria-label="المخطط">▤</button>
+          <button class="icon-btn" type="button" data-map-reset aria-label="إعادة ضبط">↺</button>
         </div>
-        <div class="map-tools"><button class="icon-btn" type="button" data-map-reset aria-label="إعادة ضبط">↺</button></div>
       </div>
       <div class="map-caption"><span>اسحب للتدوير</span></div>
     </div>
     <div class="map-strip">
-      <div><small>المنطقة</small><b>${esc(p.seat.zone)}</b></div>
-      <div><small>الصف</small><b>${arDigits(p.seat.row)}</b></div>
-      <div><small>المقعد</small><b>${arDigits(p.seat.number)}</b></div>
+      <div><small>مقعدك</small><b>${esc(p.seat.zone)} · ${arDigits(p.seat.row)}-${arDigits(p.seat.number)}</b></div>
       <div><small>البوابة</small><b>${esc(p.gate)}</b></div>
       <div><small>المخرج</small><b>${esc(p.exit)}</b></div>
     </div>
-    <p class="route-line" id="routeLine">${routeLine('seat', p)}</p>
   </div>`;
   bindStadiumEvents(root);
 }
 
-function routeLine(mode, p) {
-  if (mode === 'stage') return 'عند دور كليتك، اتبع المسار إلى المنصة.';
-  if (mode === 'march') return 'مسار المسيرة حول الملعب.';
-  return `من ${p.gate} إلى مقعدك.`;
-}
 
 function routeCardHTML(mode) {
   if (mode === 'stage') {
@@ -653,13 +620,6 @@ function routeCardHTML(mode) {
   </ol><p class="route-note">نقطة التجمع تظهر حسب الجنس في بيانات الدفعة. المقاعد مُسندة مسبقًا ولا يمكن تغييرها.</p>`;
 }
 function bindStadiumEvents(root) {
-  $$('[data-map-mode]', root).forEach(btn => btn.addEventListener('click', () => {
-    $$('[data-map-mode]', root).forEach(b => b.classList.toggle('is-active', b === btn));
-    const mode = btn.dataset.mapMode;
-    state.scene?.setMode(mode);
-    const line = $('#routeLine');
-    if (line) line.textContent = routeLine(mode, state.journey.profile);
-  }));
   $('[data-map-reset]', root)?.addEventListener('click', () => state.scene?.reset());
   $$('[data-source-open]', root).forEach(btn => btn.addEventListener('click', () => openSources(btn.dataset.sourceOpen)));
 }
@@ -684,13 +644,12 @@ function renderMarch(root) {
   root.innerHTML = `
   <div class="view-wrap minimal-view wide">
     <div class="view-head minimal-head">
-      <div><p class="view-eyebrow">الاصطفاف</p><h1>المسيرة</h1></div>
-      <button class="icon-btn" type="button" data-source-open="${p.gender === 'أنثى' ? 'female' : 'male'}">المخطط</button>
+      <h1>المسيرة</h1>
+      <button class="icon-btn" type="button" data-source-open="${p.gender === 'أنثى' ? 'female' : 'male'}">ترتيب الكليات</button>
     </div>
     <div class="map-card minimal-map">
       <div id="mapStage" class="stage-3d" aria-label="مسار المسيرة"></div>
       <div class="map-toolbar">
-        <div class="segmented"><button type="button" class="is-active">المسار</button></div>
         <div class="map-tools"><button class="icon-btn" type="button" data-map-reset aria-label="إعادة ضبط">↺</button></div>
       </div>
       <div class="map-caption"><span>اسحب للتدوير</span></div>
@@ -747,13 +706,16 @@ const SOURCES = [
 
 function openSources(active = 'seating') {
   const dialog = $('#modal');
-  const item = SOURCES.find(s => s.id === active) || SOURCES[0];
+  const lineupId = state.journey?.profile?.gender === 'أنثى' ? 'female' : 'male';
+  const allowed = ['seating', 'gates', lineupId];
+  const tabs = SOURCES.filter(s => allowed.includes(s.id));
+  const item = tabs.find(s => s.id === active) || tabs[0];
   $('#modalEyebrow').textContent = 'المصادر الرسمية';
   $('#modalTitle').textContent = 'المخططات';
-  $('#modalBody').innerHTML = `<div class="sources-tabs">${SOURCES.map(s => `<button type="button" class="${s.id === item.id ? 'is-active' : ''}" data-source-tab="${s.id}">${esc(s.label)}</button>`).join('')}</div>
+  $('#modalBody').innerHTML = `<div class="sources-tabs">${tabs.map(s => `<button type="button" class="${s.id === item.id ? 'is-active' : ''}" data-source-tab="${s.id}">${esc(s.label)}</button>`).join('')}</div>
     <img class="source-image" src="${esc(item.src)}" alt="${esc(item.label)}" data-source-img>`;
   $$('[data-source-tab]', $('#modalBody')).forEach(btn => btn.addEventListener('click', () => {
-    const s = SOURCES.find(x => x.id === btn.dataset.sourceTab);
+    const s = tabs.find(x => x.id === btn.dataset.sourceTab);
     if (!s) return;
     $$('[data-source-tab]', $('#modalBody')).forEach(b => b.classList.toggle('is-active', b === btn));
     $('[data-source-img]', $('#modalBody')).src = s.src;
@@ -806,17 +768,7 @@ function setupCommonEvents() {
     if (!state.token) return showLanding();
     route();
   });
-  const profileChip = $('#profileChip');
-  profileChip?.addEventListener('click', e => {
-    e.stopPropagation();
-    const menu = $('#profileMenu');
-    menu.hidden = !menu.hidden;
-    profileChip.setAttribute('aria-expanded', String(!menu.hidden));
-  });
-  $('#logoutBtn')?.addEventListener('click', logout);
-  document.addEventListener('click', e => {
-    if (!e.target.closest('#profileMenu') && !e.target.closest('#profileChip')) closeProfileMenu();
-  });
+  $('#logoutTop')?.addEventListener('click', logout);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeProfileMenu(); if ($('#modal').open) closeModal(); }
   });

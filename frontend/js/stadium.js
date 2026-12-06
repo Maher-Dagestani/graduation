@@ -183,6 +183,7 @@ export function createStadium(container, options = {}) {
     userSeat = seatPosition(opts.journey);
     buildPin();
     setMode(mode, true);
+    window.__stadiumDebug = { scene, camera, renderer, group, routeGroup, pin, THREE };
     bindPointer();
     resize();
     const ro = new ResizeObserver(resize);
@@ -239,9 +240,9 @@ export function createStadium(container, options = {}) {
 
   function buildStands() {
     const tiers = [
-      { w: 18.2, h: 11.6, iw: 13.2, ih: 8.2, y: 0.12, color: 0x1A4C38 },
-      { w: 20.1, h: 12.8, iw: 13.9, ih: 8.7, y: 0.57, color: 0x174431 },
-      { w: 22.0, h: 14.0, iw: 14.6, ih: 9.2, y: 1.02, color: 0x123A29 },
+      { w: 18.2, h: 11.6, iw: 14.7, ih: 9.7, y: 0.12, color: 0x1A4C38 },
+      { w: 20.1, h: 12.8, iw: 15.4, ih: 10.2, y: 0.57, color: 0x174431 },
+      { w: 22.0, h: 14.0, iw: 16.1, ih: 10.7, y: 1.02, color: 0x123A29 },
     ];
     for (const tier of tiers) {
       const shape = roundedShape(tier.w, tier.h, 2.8);
@@ -481,21 +482,21 @@ export function createStadium(container, options = {}) {
     base.position.y = .1;
     pin.add(base);
     const beam = new THREE.Mesh(
-      new THREE.CylinderGeometry(.014, .014, 1.25, 8),
+      new THREE.CylinderGeometry(.024, .024, 1.4, 8),
       new THREE.MeshBasicMaterial({ color: GOLD_BRIGHT, transparent: true, opacity: .55 })
     );
     beam.position.y = .68;
     pin.add(beam);
-    const top = new THREE.Mesh(new THREE.OctahedronGeometry(.085), mat);
+    const top = new THREE.Mesh(new THREE.OctahedronGeometry(.12), mat);
     top.position.y = 1.32;
     pin.add(top);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.21, .012, 6, 28), new THREE.MeshBasicMaterial({ color: GOLD_BRIGHT }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.3, .02, 6, 28), new THREE.MeshBasicMaterial({ color: GOLD_BRIGHT }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = .08;
     pin.add(ring);
-    pin.position.set(userSeat.x, 0, userSeat.z);
+    pin.position.set(userSeat.x, 1.6, userSeat.z);
     group.add(pin);
-    addLabel('مقعدك', new THREE.Vector3(userSeat.x, 1.55, userSeat.z), 'is-pin');
+    addLabel('مقعدك', new THREE.Vector3(userSeat.x, 2.9, userSeat.z), 'is-pin');
   }
 
   function buildFloodlights() {
@@ -576,15 +577,15 @@ export function createStadium(container, options = {}) {
     clearRoute();
     if (!points || points.length < 2) return;
     routeGroup = new THREE.Group();
-    const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, options.y || .13, z)), false, 'catmullrom', .15);
+    const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, options.y || 2.2, z)), false, 'catmullrom', .15);
     const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 140, options.width || .028, 8, false),
-      new THREE.MeshBasicMaterial({ color: options.color || GOLD_BRIGHT, transparent: true, opacity: options.opacity ?? .9 })
+      new THREE.TubeGeometry(curve, 160, Math.max(options.width || .028, .06), 8, false),
+      new THREE.MeshBasicMaterial({ color: options.color || 0xFFD36A, transparent: true, opacity: options.opacity ?? 1 })
     );
     routeGroup.add(tube);
     routeCurve = curve;
     routeDot = new THREE.Mesh(
-      new THREE.SphereGeometry(.075, 12, 8),
+      new THREE.SphereGeometry(.1, 12, 8),
       new THREE.MeshBasicMaterial({ color: 0xFFF1C7 })
     );
     routeGroup.add(routeDot);
@@ -619,11 +620,10 @@ export function createStadium(container, options = {}) {
       addLabel('البوابة الشرقية ٣', new THREE.Vector3(6.7, 1.15, 0), 'is-gate');
     } else if (mode === 'stage') {
       const seat = seatPosition(opts.journey);
-      if (seat) makeRoute([[seat.x, seat.z], [5.25, seat.z], [5.25, 3.45], [-4.0, 3.45], [-4.55, 0], [-5.25, 0]], { width: .022 });
+      if (seat) makeRoute([[seat.x, seat.z], [5.25, seat.z], [5.25, 3.45], [-4.0, 3.45], [-4.55, 0], [-5.25, 0]], { width: .06 });
       addLabel('المنصة', new THREE.Vector3(-5.8, .7, 0), 'is-stage');
-      if (seat) addLabel('من مقعدك إلى المنصة', new THREE.Vector3(seat.x, 1.5, seat.z), 'is-pin');
     } else if (mode === 'march') {
-      makeRoute([[6.55, 3.5], [6.55, -3.5], [-6.55, -3.5], [-6.55, 3.5], [5.6, 3.5]], { width: .03, opacity: .85 });
+      makeRoute([[6.55, 3.5], [6.55, -3.5], [-6.55, -3.5], [-6.55, 3.5], [5.6, 3.5]], { width: .07, opacity: 1 });
       addLabel('بداية المسيرة', new THREE.Vector3(6.2, 1.2, 3.5), 'is-gate');
       addLabel('المنصة', new THREE.Vector3(-5.8, .7, 0), 'is-stage');
       addLabel('بوابة الخروج', new THREE.Vector3(6.2, 1.2, 4.1), 'is-gate');

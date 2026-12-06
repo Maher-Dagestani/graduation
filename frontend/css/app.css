@@ -691,7 +691,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 /* ---------- minimal user surfaces ---------- */
-.minimal-view{max-width:820px;margin:0 auto}
+.minimal-view{max-width:720px;margin:0 auto}
 .minimal-view.wide{max-width:1000px}
 .minimal-head{align-items:flex-end;margin-bottom:14px}
 .minimal-head h1{font-size:clamp(26px,3vw,34px);line-height:1.35}
@@ -710,7 +710,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .day-strip small{display:block;font-size:7.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:1px}
 .day-strip b{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .muted-line{font-size:9.5px;color:var(--muted);margin-top:7px;text-align:center}
-.map-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}
+.map-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
 .map-strip>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
 .map-strip small{display:block;font-size:7px;color:var(--muted);letter-spacing:.04em;margin-bottom:1px}
 .map-strip b{display:block;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -734,7 +734,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .day-strip{grid-template-columns:1fr 1fr 1fr}
   .day-strip b{font-size:10px}
   .map-strip{grid-template-columns:1fr 1fr 1fr}
-  .map-strip>div:nth-child(4),.map-strip>div:nth-child(5){grid-column:span 1}
   .minimal-map{height:48vh;min-height:330px}
   .profile-card .data-grid{grid-template-columns:1fr}
 }
@@ -742,8 +741,3 @@ ul,ol{margin:0;padding:0;list-style:none}
 .deadline-days b{font-size:16px;font-weight:600}
 .march-neighbors{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-top:6px;text-align:center}
 .march-neighbors strong{font-size:11px;font-weight:600;color:var(--accent);padding:3px 9px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.step:not(.is-on){display:none}
-.step-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-4px 0 14px}
-.step-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:12px;display:grid;place-items:center}
-.step-nav button:disabled{opacity:.35}
-.step-nav span{font-family:var(--font-num);font-size:8.5px;color:var(--muted);margin:0 4px}
