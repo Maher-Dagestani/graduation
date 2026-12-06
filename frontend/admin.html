@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة — مسار ٥٧</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08483C">
+<link rel="icon" href="/static/img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/reem-kufi-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+<section id="adminLogin" class="login-screen" hidden>
+  <div class="login-visual" aria-hidden="true">
+    <div class="login-mark">
+      <svg viewBox="0 0 44 44"><path d="M8 33V18a14 14 0 0 1 28 0v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 33V19a7 7 0 0 1 14 0v14" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/><circle cx="22" cy="7" r="2.2" fill="currentColor"/></svg>
+      <p>مسار <b>٥٧</b></p>
+      <span>لوحة إدارة الرحلة</span>
+    </div>
+    <div class="login-lines"></div>
+  </div>
+  <div class="login-panel">
+    <div class="login-card">
+      <p class="eyebrow">ADMIN ACCESS</p>
+      <h1>لوحة الإدارة</h1>
+      <p class="login-sub">هذه المساحة لفريق التنظيم. تعديل المحطات والبيانات يصبح مباشرًا في رحلة الخريجين بعد الحفظ.</p>
+      <form id="adminLoginForm" novalidate>
+        <label class="field"><span>كلمة مرور الإدارة</span><input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••••" required></label>
+        <div class="auth-error" id="adminLoginError" role="alert"></div>
+        <button class="btn btn-primary btn-block" id="adminLoginBtn" type="submit">دخول اللوحة</button>
+      </form>
+      <p class="login-note">الجلسة تنتهي تلقائيًا بعد ١٨ ساعة. <a href="/app">العودة إلى الموقع</a></p>
+    </div>
+  </div>
+</section>
+
+<div id="adminShell" class="admin-shell" hidden>
+  <aside class="admin-side">
+    <a class="admin-brand" href="/app">
+      <span class="admin-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M8 33V18a14 14 0 0 1 28 0v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 33V19a7 7 0 0 1 14 0v14" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/><circle cx="22" cy="7" r="2.2" fill="currentColor"/></svg></span>
+      <span><b>مسار ٥٧</b><small>لوحة الإدارة</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="أقسام الإدارة">
+      <button data-section="overview" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>نظرة عامة</span></button>
+      <button data-section="graduates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2M16 5.4A3 3 0 0 1 16 11m2.4 3.2c1.7.7 2.9 2.4 3.3 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>الخريجون</span><em id="navGradCount"></em></button>
+      <button data-section="stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 5h8m-8 4h8m-8 4h8M16 5v14m0-9 4-2v5l-4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>المحطات</span><em>١١</em></button>
+      <button data-section="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v17M3.5 12h17" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>الهوية</span></button>
+      <button data-section="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a2 2 0 0 0 2 2h2l4 3V5L8 8H6a2 2 0 0 0-2 2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m17 9 3-1v8l-3-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>الإعلانات</span></button>
+      <button data-section="backups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v5h8V5M8 19v-5h8v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>النسخ الاحتياطي</span></button>
+    </nav>
+    <div class="admin-side-foot">
+      <div class="admin-status"><i></i><span>متصل · <b id="adminVersion">v1</b></span></div>
+      <a class="admin-link" href="/app" target="_blank" rel="noopener">عرض الموقع <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button class="admin-link danger" id="adminLogout" type="button">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-top">
+      <div>
+        <p class="admin-breadcrumb" id="adminBreadcrumb">نظرة عامة</p>
+        <h1 id="adminTitle">نظرة عامة</h1>
+      </div>
+      <div class="admin-top-actions">
+        <span class="save-state" id="saveState">كل شيء محفوظ</span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">تحديث</button>
+      </div>
+    </header>
+    <div id="adminView" class="admin-view"></div>
+  </main>
+</div>
+
+<dialog id="gradDialog" class="admin-dialog">
+  <form method="dialog" class="dialog-inner" id="gradForm">
+    <div class="dialog-head"><div><p class="dialog-eyebrow">سجل خريج</p><h2 id="gradDialogTitle">تعديل السجل</h2></div><button class="icon-btn" value="cancel" type="submit" aria-label="إغلاق">✕</button></div>
+    <div class="dialog-body">
+      <div class="form-grid" id="gradFields"></div>
+      <div class="auth-error" id="gradError" role="alert"></div>
+    </div>
+    <div class="dialog-foot"><button class="btn btn-soft" value="cancel" type="submit">إلغاء</button><button class="btn btn-primary" value="save" type="submit" id="gradSaveBtn">حفظ السجل</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="admin-dialog small">
+  <div class="dialog-inner">
+    <div class="dialog-head"><div><h2 id="confirmTitle">تأكيد</h2></div></div>
+    <div class="dialog-body"><p class="confirm-text" id="confirmText"></p></div>
+    <div class="dialog-foot"><button class="btn btn-soft" id="confirmCancel" type="button">إلغاء</button><button class="btn btn-primary" id="confirmOk" type="button">تأكيد</button></div>
+  </div>
+</dialog>
+
+<dialog id="notifyDialog" class="admin-dialog small">
+  <form class="dialog-inner" id="notifyForm">
+    <div class="dialog-head"><div><p class="dialog-eyebrow">البريد</p><h2>إشعار المحطة</h2></div><button class="icon-btn" type="button" data-close-dialog="notifyDialog" aria-label="إغلاق">✕</button></div>
+    <div class="dialog-body">
+      <p class="confirm-text">سيُرسل بريد لكل خريج مسجّل. يمكنك أولًا إرسال نسخة تجريبية إلى بريدك.</p>
+      <label class="field"><span>بريد تجريبي (اختياري)</span><input id="notifyTestEmail" type="email" placeholder="you@example.com"></label>
+      <div class="auth-error" id="notifyError" role="alert"></div>
+    </div>
+    <div class="dialog-foot"><button class="btn btn-soft" type="button" data-close-dialog="notifyDialog">إلغاء</button><button class="btn btn-primary" type="submit">إرسال</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+<div class="boot" id="adminBoot"><div class="boot-mark">٥٧</div></div>
+<script src="/static/js/admin.js" type="module"></script>
+</body>
+</html>

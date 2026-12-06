@@ -1,0 +1,15 @@
+{
+  "name": "مسار ٥٧ — رحلة الخريج",
+  "short_name": "مسار ٥٧",
+  "description": "رحلة خريج الدفعة ٥٧ إلى المنصة: المحطات، المقعد، والمسيرة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF0DB",
+  "theme_color": "#08483C",
+  "icons": [
+    { "src": "/static/img/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

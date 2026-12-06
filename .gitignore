@@ -1,2 +1,12 @@
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.venv/
+.env
+data/accounts.json
+data/backups/
+data/.secret
+data/.lock
+staticfiles/
+*.log
+.DS_Store
