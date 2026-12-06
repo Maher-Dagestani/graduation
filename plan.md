@@ -3,6 +3,15 @@ the GOAL:
 
 SOURCES (original competition docs): extra-sources/ - KFUPM graduation technical-track guide plus its attachments (seating plan V5, stadium gates map, march route and line-up, vehicles and buses plans, mock graduates and stations data).
 
+TECH STACK (fixed by the competition rules):
+	- framework: Next.js (App Router) + TypeScript. the rules allow Next.js or Django, we take Next.js
+	- 3D: Three.js. mandatory by the rules. shipped with a 2D / static fallback so weak phones still get a smooth page
+	- styling: Tailwind CSS, Arabic-first RTL layout (the guide scores clean RTL lines and spacing)
+	- data: the JSON files in extra-sources/ are the source of truth, read at runtime. no date, college, seat or station text is written inside the code
+	- persistence: no database for the MVP. admin-created entities are saved to data/*.json with the same shape as the seed files, so the same classes read both
+	- deploy: Vercel, one live URL that works on phone, tablet and desktop (required deliverable)
+	- repo: public GitHub repo shared with the judges, README with run steps, tests run on every merge to main (.github/workflows/tests.yml)
+
 
 development:
 	- the whole code exist on the repo: https://github.com/ak-otabek/grad-journey, clone it: https://github.com/ak-otabek/grad-journey
@@ -47,6 +56,48 @@ TECHNICAL-USE-CASES:
 
 CLASS-DIAGRAMS:
 
+	base rule: every class below is fed from JSON. the seed files are stations.json (11 stations + ceremony meta + gates
+	and exits) and mock_graduates.json (151 graduates). admin-created entities (roles, points, actions, timelines, paths)
+	are stored in data/*.json in the same shape, so nothing is hardcoded and swapping the JSON re-themes the app with no
+	code edit.
+
+	ROLES (least privilege: nobody inherits from Admin):
+		Role (abstract)              id, type, color, permissions[], can(action)
+			AdminRole                extends Role, adds createRole / createPoint / createAction / createTimeline / createPath
+			VisitorRole              extends Role, adds assignedPaths[], currentStation
+				GraduateRole         extends VisitorRole, wraps one record of mock_graduates.json
+				                     graduate_id, student_id, college_code, degree, seat_zone, seat_row, seat_number,
+				                     stadium_gate, stadium_exit, gathering_point, march_group, college_order_in_march
+				GuestRole            extends VisitorRole, host_graduate_id, guest_tickets, gate (west = families, north = individuals)
+			PoliceRole               extends Role, openQueue(pointId) / nextInQueue(pointId) on QueuePoint only
+
+	DOMAIN:
+		Station        id, order, phase, title, question, opens_at, closes_at, summary, steps[], male, female,
+		               next_deadline, links[], source          <- read straight from stations.json, never admin-created
+		Stadium        gates[], exits[], seatZones[]            <- stations.json meta + seating plan V5
+		Timeline       id, role_type, name, actions[]           <- seeded from Station.phase, admin can extend
+		Action         id, timeline_id, at, message, station_id, channel(app|email)   <- shown in app + emailed
+		Point          id, name, kind, capacity, coords, college_code?, gate_id?, queue=false
+			QueuePoint extends Point, queue=true, current_turn, next()
+		Path           id, points[], timeline_id                <- a chain of Points that belongs to one Timeline
+		PathAssignment path_id, user_id, started_at             <- written by the capacity-aware assigner
+
+	DATA LAYER (every class gets its data here, no component reads a file directly):
+		DataStore (abstract)      load(file), save(file), validate(schema)
+			GraduateStore         -> mock_graduates.json
+			StationStore          -> stations.json            (read-only, this is what the judges edit)
+			FacilityStore         -> stadium gates, exits, seat zones, parking categories, bus lines
+			TimelineStore         -> data/timelines.json      (seeded from stations.json phases)
+			ActionStore           -> data/actions.json
+			PointStore            -> data/points.json
+			PathStore             -> data/paths.json
+			RoleStore             -> data/roles.json          (seeded with the 4 role types + their colors)
+
+	WIRING:
+		- StationStore reads the file on request, so editing a date or a college in stations.json changes the site with no code edit
+		- GraduateRole is built by joining GraduateStore record with Stadium seat zone and Station windows
+		- the app opens on the Station where now() (Asia/Riyadh) falls between opens_at and closes_at
+		- QueuePoint is the only class the PoliceRole may mutate, AdminRole may mutate all of them
 
 
 BRAND-DOC:
