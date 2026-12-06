@@ -489,9 +489,10 @@ async function renderJourney(root) {
         <span class="phase-pill"><i></i> ${esc(station.phase)}</span>
       </div>
       <h2 class="station-title">${esc(station.title)}</h2>
-      <ol class="steps">
-        ${station.steps.map((step, i) => `<li class="step"><span class="step-index">${arDigits(i + 1)}</span><p>${esc(step)}</p></li>`).join('')}
+      <ol class="steps" data-steps>
+        ${station.steps.map((step, i) => `<li class="step ${i === 0 ? 'is-on' : ''}"><span class="step-index">${arDigits(i + 1)}</span><p>${esc(step)}</p></li>`).join('')}
       </ol>
+      ${station.steps.length > 1 ? `<div class="step-nav"><button type="button" data-step-prev aria-label="الخطوة السابقة" disabled>→</button><span data-step-count>${arDigits(1)} / ${arDigits(station.steps.length)}</span><button type="button" data-step-next aria-label="الخطوة التالية">←</button></div>` : ''}
       ${station.bring?.length ? `<p class="need-line"><span>اصطحب</span>${station.bring.map(item => `<i>${esc(item)}</i>`).join('')}</p>` : ''}
       ${blockRows ? `<div class="block-line">${blockRows}</div>` : ''}
       ${station.deadline ? `<div class="deadline-card ${station.deadline.passed ? 'is-passed' : ''}">
@@ -508,6 +509,24 @@ async function renderJourney(root) {
     <p class="muted-line">${esc(p.exit)} · ${esc(arDigits(journey.ceremony.time))}</p>
   </div>`;
   updateCountdowns();
+  bindSteps(root);
+}
+
+function bindSteps(root) {
+  const steps = $$('[data-steps] .step', root);
+  if (steps.length < 2) return;
+  let index = 0;
+  const prev = $('[data-step-prev]', root);
+  const next = $('[data-step-next]', root);
+  const count = $('[data-step-count]', root);
+  const update = () => {
+    steps.forEach((step, i) => step.classList.toggle('is-on', i === index));
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === steps.length - 1;
+    if (count) count.textContent = `${arDigits(index + 1)} / ${arDigits(steps.length)}`;
+  };
+  prev?.addEventListener('click', () => { if (index > 0) { index--; update(); } });
+  next?.addEventListener('click', () => { if (index < steps.length - 1) { index++; update(); } });
 }
 
 function greeting() {

@@ -742,3 +742,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .deadline-days b{font-size:16px;font-weight:600}
 .march-neighbors{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-top:6px;text-align:center}
 .march-neighbors strong{font-size:11px;font-weight:600;color:var(--accent);padding:3px 9px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.step:not(.is-on){display:none}
+.step-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-4px 0 14px}
+.step-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:12px;display:grid;place-items:center}
+.step-nav button:disabled{opacity:.35}
+.step-nav span{font-family:var(--font-num);font-size:8.5px;color:var(--muted);margin:0 4px}
