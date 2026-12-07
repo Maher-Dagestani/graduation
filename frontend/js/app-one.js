@@ -1,4 +1,4 @@
-import { createCollegeBanner } from './college-motion.js?v=20270416c';
+import { createCollegeBanner } from './banner.js?v=20270416e';
 import { createCampus } from './campus.js?v=20270416c';
 import { createSeatOverlay } from './seat-overlay.js?v=20270416c';
 
@@ -23,6 +23,12 @@ const I = {
     seat: 'Your seat', you: 'You are here', stage: 'Stage', gate: 'East Gate 3',
     error: 'Request failed.', loginError: 'Wrong login details.', session: 'Session expired.',
   },
+};
+
+const COLLEGE_EN = {
+  CCM:'Computing & Mathematics', CEP:'Engineering & Physics', CCH:'Chemistry & Materials',
+  CDB:'Design & Built Environment', KBS:'KFUPM Business School',
+  CPG:'Petroleum Engineering & Geosciences', CGS:'General Studies'
 };
 
 const M = {
@@ -130,12 +136,14 @@ function applyLang(next) {
 
 /* auth */
 function showAuth() {
+  $('#collegeBanner').hidden = true;
   $('#authView').hidden = false;
   $('#dashboard').hidden = true;
   $('#hello').hidden = true;
   $('#logoutBtn').hidden = true;
 }
 function showDash() {
+  $('#collegeBanner').hidden = false;
   $('#authView').hidden = true;
   $('#dashboard').hidden = false;
   $('#hello').hidden = false;
@@ -206,7 +214,9 @@ function renderDashboard() {
 
   $('#hello').innerHTML = `${tt.congrats} <b>${esc(profile.name)}</b>`;
   showDash();
-  if (!state.banner) state.banner = createCollegeBanner($('#collegeBanner'), profile.college_code);
+  const collegeName = state.lang === 'ar' ? profile.college : (COLLEGE_EN[profile.college_code] || profile.college);
+  state.banner?.dispose();
+  state.banner = createCollegeBanner($('#collegeBanner'), profile.college_code, { name: collegeName });
   renderStatus(j, meta);
   if (!state.seat) {
     state.seat = createSeatOverlay($('#seatOverlay'), { profile, seatMap: j.seat_map || {}, lang });

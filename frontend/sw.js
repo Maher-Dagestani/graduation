@@ -1,10 +1,11 @@
-const CACHE = 'masar57-v22';
-const V = '?v=20270416c';
+const CACHE = 'masar57-v24';
+const V = '?v=20270416e';
 const SHELL = [
   '/',
   '/app',
   '/static/css/one.css' + V,
   '/static/js/app-one.js' + V,
+  '/static/js/banner.js' + V,
   '/static/js/college-motion.js' + V,
   '/static/js/campus.js' + V,
   '/static/js/seat-overlay.js' + V,

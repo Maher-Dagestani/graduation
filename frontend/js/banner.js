@@ -1,18 +1,33 @@
-// College-specific 2D banner. No text: each college gets a brand-colour motif.
-const GREEN = '#06120D';
-const GREEN_2 = '#0B2A1E';
-const GOLD = '#E2AE3E';
-const GOLD_2 = '#BE8C15';
-const CREAM = '#FCF4E4';
+// College banner: official KFUPM palette per college. The subject motif is the icon.
+const PALETTE = {
+  CCM: { bg:'#032219', bg2:'#07382A', bright:'#C69529', deep:'#017E40', ink:'#F2F8F5' },
+  CEP: { bg:'#071F23', bg2:'#0D3A40', bright:'#85B59D', deep:'#2C5E65', ink:'#F2F8F5' },
+  CCH: { bg:'#05251B', bg2:'#0C3B2B', bright:'#85B59D', deep:'#49906D', ink:'#F2F8F5' },
+  CDB: { bg:'#2A1C05', bg2:'#45300B', bright:'#F5D181', deep:'#C69529', ink:'#FFF9EA' },
+  KBS: { bg:'#04182A', bg2:'#082E4A', bright:'#4070A0', deep:'#005080', ink:'#F2F8F5' },
+  CPG: { bg:'#2A0606', bg2:'#471313', bright:'#CC9A22', deep:'#7E1416', ink:'#FFF8EC' },
+  CGS: { bg:'#182022', bg2:'#293538', bright:'#85B59D', deep:'#6C757D', ink:'#F2F8F5' }
+};
+const NAMES = {
+  CCM:'Computing & Mathematics', CEP:'Engineering & Physics', CCH:'Chemistry & Materials',
+  CDB:'Design & Built Environment', KBS:'KFUPM Business School', CPG:'Petroleum Engineering & Geosciences',
+  CGS:'General Studies'
+};
 
 export function createCollegeBanner(container, collegeCode = 'CCM', options = {}) {
+  const code = String(collegeCode || '').toUpperCase();
+  const C = PALETTE[code] || PALETTE.CCM;
+  const title = document.createElement('div');
+  title.className = 'banner-title';
+  title.textContent = options.name || NAMES[code] || code;
+  container.appendChild(title);
+
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   container.appendChild(canvas);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let raf = 0;
   let w = 1, h = 1, dpr = 1;
-  const code = String(collegeCode || '').toUpperCase();
   let t0 = performance.now();
 
   function resize() {
@@ -90,7 +105,7 @@ export function createCollegeBanner(container, collegeCode = 'CCM', options = {}
       ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, Math.sin(time * 0.0002 + i) * .12, 0, Math.PI * 2); ctx.stroke();
       const a = time * 0.0005 * (i % 2 ? -1 : 1) + i * 1.8;
       const px = cx + Math.cos(a) * rx, py = cy + Math.sin(a) * ry;
-      ctx.fillStyle = GOLD;
+      ctx.fillStyle = C.bright;
       ctx.beginPath(); ctx.arc(px, py, i === 2 ? 3 : 2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.strokeStyle = 'rgba(226,174,62,.25)';
@@ -159,7 +174,7 @@ export function createCollegeBanner(container, collegeCode = 'CCM', options = {}
       const v = .2 + .65 * Math.abs(Math.sin(time * .0006 + i * .6));
       const bh = v * (h - 30);
       const x = 30 + i * gap;
-      ctx.fillStyle = i % 4 === 0 ? GOLD : 'rgba(252,244,228,.18)';
+      ctx.fillStyle = i % 4 === 0 ? C.bright : 'rgba(252,244,228,.18)';
       ctx.fillRect(x, h - 12 - bh, gap * .55, bh);
       if (i < n - 1) {
         const v2 = .2 + .65 * Math.abs(Math.sin(time * .0006 + (i + 1) * .6));
@@ -182,7 +197,7 @@ export function createCollegeBanner(container, collegeCode = 'CCM', options = {}
       wave(0, 16 + r * ((h - 32) / (rows - 1)), 5 + r * 2, 1.1, time * .0004 + r * .5);
     }
     const x = ((time * .00005) % 1.2 - .1) * w;
-    ctx.fillStyle = GOLD;
+    ctx.fillStyle = C.bright;
     ctx.beginPath(); ctx.arc(x, h * .5, 2.5, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = 'rgba(226,174,62,.3)';
     ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, h - 8); ctx.stroke();
@@ -199,9 +214,9 @@ export function createCollegeBanner(container, collegeCode = 'CCM', options = {}
   function draw(time) {
     ctx.clearRect(0, 0, w, h);
     const bg = ctx.createLinearGradient(0, 0, w, 0);
-    bg.addColorStop(0, GREEN);
-    bg.addColorStop(.55, GREEN_2);
-    bg.addColorStop(1, GREEN);
+    bg.addColorStop(0, C.bg);
+    bg.addColorStop(.55, C.bg2);
+    bg.addColorStop(1, C.bg);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = 'rgba(226,174,62,.1)';
     for (let x = 0; x < w; x += 34) {
@@ -230,6 +245,6 @@ export function createCollegeBanner(container, collegeCode = 'CCM', options = {}
   else draw(0);
 
   return {
-    dispose() { cancelAnimationFrame(raf); ro.disconnect(); canvas.remove(); },
+    dispose() { cancelAnimationFrame(raf); ro.disconnect(); canvas.remove(); title.remove(); },
   };
 }
