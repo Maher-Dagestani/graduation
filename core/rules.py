@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
+from django.conf import settings
+
 from . import store
 
 RIYADH = ZoneInfo("Asia/Riyadh")
@@ -17,6 +19,12 @@ PHASES = ["قبل الحفل", "البروفة والوصول", "داخل الا
 
 
 def now_riyadh() -> datetime:
+    override = getattr(settings, "DEMO_NOW", "") or ""
+    if override:
+        dt = datetime.fromisoformat(override)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=RIYADH)
+        return dt.astimezone(RIYADH)
     return datetime.now(tz=RIYADH)
 
 
