@@ -1,4 +1,4 @@
-import { createStadium } from './stadium.js';
+import { createStadium } from './stadium.js?v=20270415b';
 
 const API = '/api';
 const LS = {
@@ -804,5 +804,5 @@ function bindRetry() {
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') return;
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => reg.update?.()).catch(() => {});
 }

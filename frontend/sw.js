@@ -1,13 +1,13 @@
-const CACHE = 'masar57-v12';
+const CACHE = 'masar57-v14';
 const SHELL = [
   '/',
   '/app',
-  '/static/css/app.css',
-  '/static/js/app.js',
-  '/static/js/stadium.js',
+  '/static/css/app.css?v=20270415b',
+  '/static/js/app.js?v=20270415b',
+  '/static/js/stadium.js?v=20270415b',
   '/static/vendor/three.module.js',
   '/static/img/mark.svg',
-  '/static/manifest.webmanifest',
+  '/static/manifest.webmanifest?v=20270415b',
   '/static/fonts/reem-kufi-arabic-400-normal.woff2',
   '/static/fonts/reem-kufi-arabic-600-normal.woff2',
   '/static/fonts/tajawal-arabic-300-normal.woff2',
