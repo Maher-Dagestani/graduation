@@ -1,11 +1,11 @@
 import * as THREE from '../vendor/three.module.js';
 
-const GOLD = 0x85B59D;
-const GOLD_2 = 0x49906D;
-const CREAM = 0xF2F7F6;
-const GREEN = 0x2C5E65;
-const GREEN_2 = 0x3E767E;
-const ASPHALT = 0x223336;
+const GOLD = 0xE2AE3E;
+const GOLD_2 = 0xBE8C15;
+const CREAM = 0xFCF4E4;
+const GREEN = 0x0E4B38;
+const GREEN_2 = 0x17664C;
+const ASPHALT = 0x26322D;
 
 const MALE = ['CPG', 'CCH', 'CDB', 'KBS', 'CCM', 'CEP'];
 const FEMALE = ['CCM', 'CCH', 'CDB', 'KBS', 'CEP', 'CPG'];
@@ -137,7 +137,7 @@ export function createCampus(container, options = {}) {
   }
 
   function buildGround() {
-    const mat = new THREE.MeshStandardMaterial({ color: 0xF2F7F6, roughness: .95, metalness: 0 });
+    const mat = new THREE.MeshStandardMaterial({ color: 0xE8DCC0, roughness: .95, metalness: 0 });
     const ground = new THREE.Mesh(new THREE.BoxGeometry(104, 1.2, 72), mat);
     ground.position.y = -.6;
     ground.receiveShadow = true;
@@ -159,7 +159,7 @@ export function createCampus(container, options = {}) {
   }
 
   function buildStadium() {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 18, 1.2, 64), new THREE.MeshStandardMaterial({ color: 0x0F3A3F, roughness: .75, metalness: .2 }));
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 18, 1.2, 64), new THREE.MeshStandardMaterial({ color: 0x0A2B1D, roughness: .75, metalness: .2 }));
     base.scale.z = .74;
     base.position.y = .6;
     base.receiveShadow = true;
@@ -174,7 +174,7 @@ export function createCampus(container, options = {}) {
     stands.scale.set(1.06, .78, 1);
     stands.position.y = 1.31;
     group.add(stands);
-    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(13, 8), new THREE.MeshStandardMaterial({ color: 0x2E7D7D, roughness: .95, side: THREE.DoubleSide }));
+    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(13, 8), new THREE.MeshStandardMaterial({ color: 0x2C7D54, roughness: .95, side: THREE.DoubleSide }));
     pitch.rotation.x = -Math.PI / 2;
     pitch.position.y = 1.34;
     group.add(pitch);
@@ -183,7 +183,7 @@ export function createCampus(container, options = {}) {
       new THREE.Vector3(6.5, 1.36, 4), new THREE.Vector3(-6.5, 1.36, 4),
     ]), new THREE.LineBasicMaterial({ color: CREAM, transparent: true, opacity: .4 }));
     group.add(line);
-    const stage = new THREE.Mesh(new THREE.BoxGeometry(1.8, .5, 4.4), new THREE.MeshStandardMaterial({ color: 0x061619, roughness: .5, metalness: .3 }));
+    const stage = new THREE.Mesh(new THREE.BoxGeometry(1.8, .5, 4.4), new THREE.MeshStandardMaterial({ color: 0x071C13, roughness: .5, metalness: .3 }));
     stage.position.set(-7, 1.55, 0);
     group.add(stage);
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ color: GOLD }));
@@ -194,7 +194,7 @@ export function createCampus(container, options = {}) {
     for (const [x, z, ry] of [[20.5, 0, Math.PI / 2], [-20.5, 0, Math.PI / 2], [0, -14, 0], [0, 14, 0]]) {
       const g = new THREE.Group();
       for (const s of [-1, 1]) {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.2, .16), new THREE.MeshStandardMaterial({ color: 0x1B4B50 }));
+        const post = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.2, .16), new THREE.MeshStandardMaterial({ color: 0x123D2D }));
         post.position.set(s * .55, .6, 0);
         g.add(post);
       }
@@ -213,7 +213,7 @@ export function createCampus(container, options = {}) {
     group.add(beam);
   }
 
-  function building(x, z, w, d, h, color = 0x1F4F54) {
+  function building(x, z, w, d, h, color = 0x0F3D2B) {
     const b = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: .82, metalness: .05 }));
     body.position.y = h / 2 + .06;
@@ -234,21 +234,21 @@ export function createCampus(container, options = {}) {
 
   function buildBuildings() {
     building(34, 10, 12, 8, 5.2);
-    building(34, -10, 10, 7, 4.2, 0x245A5F);
-    building(-30, -22, 16, 9, .12, 0x243033); // parking 59
-    building(38, 24, 12, 8, .12, 0x243033);
-    building(12, 28, 16, 9, .12, 0x243033);
-    building(-30, 12, 11, 9, 7, 0x1A464B);
-    building(-22, -8, 8, 7, 5, 0x20545A);
-    building(-12, -26, 10, 6, 4.5, 0x1A464B);
-    building(6, -28, 9, 6, 5.5, 0x20545A);
-    building(22, -24, 11, 7, 4, 0x1A464B);
-    building(-38, 2, 7, 10, 6, 0x20545A);
-    building(-10, 22, 9, 8, 3.5, 0x1A464B);
-    building(24, 20, 8, 6, 3, 0x20545A);
-    building(0, -18, 5, 4, 2.2, 0x1A464B); // small gate building
+    building(34, -10, 10, 7, 4.2, 0x124B36);
+    building(-30, -22, 16, 9, .12, 0x24342D); // parking 59
+    building(38, 24, 12, 8, .12, 0x24342D);
+    building(12, 28, 16, 9, .12, 0x24342D);
+    building(-30, 12, 11, 9, 7, 0x0C3526);
+    building(-22, -8, 8, 7, 5, 0x11412F);
+    building(-12, -26, 10, 6, 4.5, 0x0C3526);
+    building(6, -28, 9, 6, 5.5, 0x11412F);
+    building(22, -24, 11, 7, 4, 0x0C3526);
+    building(-38, 2, 7, 10, 6, 0x11412F);
+    building(-10, 22, 9, 8, 3.5, 0x0C3526);
+    building(24, 20, 8, 6, 3, 0x11412F);
+    building(0, -18, 5, 4, 2.2, 0x0C3526); // small gate building
     // tree dots
-    const treeMat = new THREE.MeshStandardMaterial({ color: 0x3E8B74, roughness: .9 });
+    const treeMat = new THREE.MeshStandardMaterial({ color: 0x317A56, roughness: .9 });
     for (const [x, z] of [[-26, 4], [-18, 4], [16, -18], [28, -2], [-40, -14], [44, 4], [4, 22], [-6, -8]]) {
       const t = new THREE.Mesh(new THREE.ConeGeometry(.7, 1.6, 6), treeMat);
       t.position.set(x, .8, z);
