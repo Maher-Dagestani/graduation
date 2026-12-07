@@ -19,11 +19,20 @@ const state = {
   version: Number(localStorage.getItem(LS.version) || 0),
   view: 'journey',
   stationOverride: null,
+  clockOffset: 0,
   offline: false,
   syncAt: 0,
   scene: null,
 };
 let heroScene = null;
+
+const nowMs = () => Date.now() + state.clockOffset;
+
+function applyClock(journey) {
+  if (!journey?.server_time) return;
+  const t = new Date(journey.server_time).getTime();
+  if (Number.isFinite(t)) state.clockOffset = t - Date.now();
+}
 
 function readJSON(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -294,6 +303,7 @@ function finishLogin(data, identifier = '') {
   state.token = data.token;
   if (data.journey) {
     state.journey = data.journey;
+    applyClock(data.journey);
     saveJSON(LS.journey, data.journey);
     localStorage.setItem(LS.version, String(data.journey.version || 0));
   }
@@ -387,6 +397,7 @@ function loadFresh() {
     if (!data?.journey) return;
     const previous = state.journey;
     state.journey = data.journey;
+    applyClock(data.journey);
     saveJSON(LS.journey, data.journey);
     localStorage.setItem(LS.version, String(data.journey.version || 0));
     state.offline = false;
@@ -471,8 +482,10 @@ async function renderJourney(root) {
   const blockLabels = { window: 'النافذة', location: 'الموقع', gathering_point: 'التجمع', parking: 'المواقف', pickup: 'الحافلات', stadium_gate: 'البوابة', exit: 'المخرج', dress_code: 'الزي' };
   const blockRows = Object.entries(blockLabels).filter(([key]) => block[key])
     .map(([key, label]) => `<span><b>${label}</b> ${esc(block[key])}</span>`).join('');
-  const days = Math.max(0, Math.ceil((new Date(journey.ceremony.at) - Date.now()) / 86400000));
-  const deadlineDays = station.deadline ? Math.max(0, Math.ceil((new Date(station.deadline.at) - Date.now()) / 86400000)) : 0;
+  const days = Math.max(0, Math.ceil((new Date(journey.ceremony.at).getTime() - nowMs()) / 86400000));
+  const deadlineMs = station.deadline ? new Date(station.deadline.at).getTime() - nowMs() : 0;
+  const deadlineDays = station.deadline ? Math.max(0, Math.ceil(deadlineMs / 86400000)) : 0;
+  const deadlineHours = station.deadline ? Math.max(0, Math.ceil(deadlineMs / 3600000)) : 0;
   root.innerHTML = `
   <div class="view-wrap minimal-view">
     <div class="view-head minimal-head">
@@ -494,7 +507,7 @@ async function renderJourney(root) {
       ${blockRows ? `<div class="block-line">${blockRows}</div>` : ''}
       ${station.deadline ? `<div class="deadline-card ${station.deadline.passed ? 'is-passed' : ''}">
         <div class="deadline-copy"><b>${esc(station.deadline.label)}</b><span class="deadline-date">${esc(arDigits(station.deadline.label_date))}</span></div>
-        <span class="deadline-days">${station.deadline.passed ? 'انتهى' : (deadlineDays ? `باقي <b>${arDigits(deadlineDays)}</b> يوم` : 'اليوم')}</span>
+        <span class="deadline-days">${station.deadline.passed ? 'انتهى' : (deadlineHours > 24 ? `باقي <b>${arDigits(deadlineDays)}</b> يوم` : (deadlineHours ? `باقي <b>${arDigits(deadlineHours)}</b> ساعة` : 'اليوم'))}</span>
       </div>` : ''}
       ${links.length ? `<div class="station-actions">${links.map(link => `<a class="btn btn-soft" href="${esc(safeUrl(link.url))}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join('')}</div>` : ''}
     </article>
@@ -508,7 +521,7 @@ async function renderJourney(root) {
 }
 
 function greeting() {
-  const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date()));
+  const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date(nowMs())));
   if (h < 12) return 'صباح الخير';
   if (h < 17) return 'طاب يومك';
   return 'مساء الخير';
@@ -737,7 +750,7 @@ function updateCountdowns() {
   $$('[data-countdown]').forEach(el => {
     const target = new Date(el.dataset.countdown).getTime();
     if (!Number.isFinite(target)) return;
-    let diff = Math.max(0, target - Date.now());
+    let diff = Math.max(0, target - nowMs());
     const d = Math.floor(diff / 86400000); diff -= d * 86400000;
     const h = Math.floor(diff / 3600000); diff -= h * 3600000;
     const m = Math.floor(diff / 60000); diff -= m * 60000;

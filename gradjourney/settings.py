@@ -84,6 +84,7 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "change-me-now")
 DEMO_EMAIL = os.environ.get("DEMO_EMAIL", "demo@kfupm.edu.sa")
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "demo1234")
 DEMO_GRADUATE_ID = os.environ.get("DEMO_GRADUATE_ID", "G57-0001")
+DEMO_NOW = os.environ.get("DEMO_NOW", "")
 
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "https://kfupm.istahdith.com").rstrip("/")
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")

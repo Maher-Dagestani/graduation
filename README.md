@@ -84,3 +84,7 @@ Environment variables:
 ## Notes
 
 The seating/route/3D geometry is a schematic built from the official stadium/gates/march boards; the authoritative seat, gate, dates and station content come from the JSON. The mock data is for the hackathon only.
+
+## Demo clock
+
+Set `DEMO_NOW=2027-04-15T20:15:00+03:00` in the environment to simulate graduation night; remove it to return to the real clock. The frontend follows the server time so station selection, counts and labels stay consistent.
